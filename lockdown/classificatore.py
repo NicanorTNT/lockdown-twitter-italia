@@ -8,10 +8,10 @@ Servono le librerie di requirements-modelli.txt. Criteri di lettura, metrica e s
 leggere i tweet e di vedere i risultati.
 
 Il modello non sostituisce il filtro: i tweet che il filtro trova restano «sì», perché nella verifica erano tutti
-giusti, e il modello cerca tra gli altri. Gli esempi li ha letti Claude (Anthropic); la prova finale un secondo agente,
-sempre Claude ma in un'altra versione, che non conosceva il filtro né le risposte del primo (del progetto aveva visto
-solo un breve indice di appunti). Tra i suoi tweet erano mescolati i 50 già riletti da una persona, per sapere quanto
-concorda con lei.
+giusti, e il modello cerca tra gli altri. Gli esempi sono etichettati in automatico; la prova finale con una
+seconda etichettatura automatica, che non conosceva il filtro né le prime risposte (del progetto aveva visto solo un
+breve indice di appunti). Tra i suoi tweet erano mescolati i 50 già letti da una persona, per sapere quanto concorda
+con lei.
 """
 import json
 import random
@@ -218,7 +218,7 @@ def carica_esempi(cartella=CARTELLA, verifica=VERIFICA):
     nuove = leggi_risposte(cartella / "esempi.csv", {t["riga"] for t in chiave["esempi"]})
     righe = [(t["testo"], t["strato"], nuove[t["riga"]]) for t in chiave["esempi"]]
     vecchi = gia_letti(verifica)
-    vecchie = leggi_risposte(verifica / "risposte_claude.csv", vecchi.keys())
+    vecchie = leggi_risposte(verifica / "risposte_automatiche.csv", vecchi.keys())
     righe += [(testo, strato, vecchie[r]) for r, (_, strato, testo) in vecchi.items()]
     testi, strati, risposte = zip(*righe, strict=True)
     return [prepara_testo(t) for t in testi], list(strati), np.array(risposte), chiave["pesi"]
@@ -250,7 +250,7 @@ def controlla_ripetizione(file, date):
 
 
 def prova(cartella=CARTELLA, verifica=VERIFICA, uscita=RISULTATI):
-    """Il modello scelto, addestrato su tutti gli esempi, sui tweet letti dal secondo agente.
+    """Il modello scelto, addestrato su tutti gli esempi, sui tweet della seconda etichettatura.
 
     Dopo la prima volta `scegli` si blocca, quindi rifarla può solo confermare gli stessi esiti.
     """
@@ -270,11 +270,11 @@ def prova(cartella=CARTELLA, verifica=VERIFICA, uscita=RISULTATI):
     risposte = np.array([lette[t["riga"]] for t in finali])
     righe = [{"dubbi": d} | r for d, si in (("no", ["si"]), ("si", ["si", "dubbio"]))
              for r in intervalli(np.isin(risposte, si), date, strati, pesi)]
-    # Il secondo agente e la persona sugli stessi 50 tweet
+    # La seconda etichettatura e la persona sugli stessi 50 tweet
     umane = leggi_risposte(verifica / "ricontrollo.csv", {t["vecchia_riga"] for t in chiave["prova"]
                                                           if "vecchia_riga" in t})
-    agente = {t["vecchia_riga"]: lette[t["riga"]] for t in chiave["prova"] if "vecchia_riga" in t}
-    concordi = accordo(agente, umane)[0]
+    automatiche = {t["vecchia_riga"]: lette[t["riga"]] for t in chiave["prova"] if "vecchia_riga" in t}
+    concordi = accordo(automatiche, umane)[0]
     dettaglio = [{"strato": s, "peso": quote[s], "letti": strati.count(s),
                   "sul_covid": int(((np.array(strati) == s) & (risposte == "si")).sum()),
                   "segnalati": int(((np.array(strati) == s) & date).sum()),

@@ -56,17 +56,17 @@ def limiti(d):
         inizio, fine = (verificate(d)[k] for k in ("quota_inizio", "quota_fine"))
         verifica(all(verificate(d, x)["calo"]["basso"] > 0 for x in ("no", "si")), "il calo resta anche rileggendo")
         primo += (
-            " Per misurare quanti ne sfuggono, Claude (un'intelligenza artificiale) ha letto 300 tweet scritti, senza "
-            f"sapere che cosa aveva deciso il filtro. La quota stimata è {pct(inizio['valore'], 0)} il 10-11 marzo "
+            " Per misurare quanti ne sfuggono, 300 tweet scritti sono stati etichettati in automatico, senza usare "
+            f"le decisioni del filtro. La quota stimata è {pct(inizio['valore'], 0)} il 10-11 marzo "
             f"(tra {pct(inizio['basso'], 0)} e {pct(inizio['alto'], 0)}) e {pct(fine['valore'], 0)} il 2-3 aprile (tra "
             f"{pct(fine['basso'], 0)} e {pct(fine['alto'], 0)}). Il calo quindi c'è, ma le percentuali dei grafici "
             "sono più basse di quelle reali. I retweet non sono stati verificati."
         )
     if d["accordo"]:
         a = next(r for r in d["accordo"] if r["confronto"] == "senza_dubbi")
-        verifica(a["kappa"] >= 0.6, "i due lettori sono abbastanza d'accordo")
+        verifica(a["kappa"] >= 0.6, "le due serie di etichette concordano abbastanza")
         cali = [r for r in d["ricontrollo"] if r["misura"] == "calo"]
-        verifica(all(r["basso"] > 0 for r in cali), "il calo resta anche con le risposte del secondo lettore")
+        verifica(all(r["basso"] > 0 for r in cali), "il calo resta anche con i giudizi dell'autore")
         primo += (
             f" Io ne ho ricontrollati 50: tolti i casi dubbi, i giudizi coincidono in {a['uguali']} "
             f"su {a['letti']} (kappa {it(a['kappa'], 2)})."
@@ -78,17 +78,17 @@ def limite_modelli(d):
     if not d["emozioni"]:
         return ""
     testo = (
-        "<strong>I giudizi sui modelli sono di un'intelligenza artificiale.</strong> Claude ha letto gli 800 tweet "
-        "delle emozioni prima di far girare i modelli, e ha deciso quali temi sono chiari su una lista mescolata. "
-        "Un'altra persona potrebbe vedere più emozioni, o temi diversi. Paura e tristezza sono rare nel campione, "
+        "<strong>I giudizi sui modelli sono automatici.</strong> Gli 800 tweet delle emozioni sono stati etichettati "
+        "prima di far girare i modelli, e i temi chiari sono stati scelti su una lista mescolata. "
+        "Una persona potrebbe vedere più emozioni, o temi diversi. Paura e tristezza sono rare nel campione, "
         "quindi i loro valori sono molto incerti."
     )
     for a in d["accordo_emozioni"]:
-        verifica(a["kappa"] < 0.6, "i due lettori delle emozioni non sono d'accordo")
+        verifica(a["kappa"] < 0.6, "le due serie di etichette delle emozioni non concordano")
         testo += (
-            f" Io ho riletto {a['letti']} di quei tweet e i giudizi coincidono solo in {a['uguali']} casi "
+            f" Io ho letto {a['letti']} di quei tweet e i giudizi coincidono solo in {a['uguali']} casi "
             f"(kappa {it(a['kappa'], 2)}, sotto lo 0,60 fissato prima): vedo un'emozione in "
-            f"{a['con_emozione_secondo']} tweet, Claude in {a['con_emozione_primo']}. I numeri "
+            f"{a['con_emozione_secondo']} tweet, l'etichettatura automatica in {a['con_emozione_primo']}. I numeri "
             "sulle emozioni sono quindi incerti."
         )
     return testo
@@ -266,30 +266,30 @@ def classificatore(d):
     parole, modello, precisione = (it(100 * m[k]["valore"]) for k in (
         ("filtro", "richiamo"), ("modello", "richiamo"), ("modello", "precisione")))
     a = next(r for r in d["accordo_classificatore"] if r["confronto"] == "senza_dubbi")
-    verifica(a["kappa"] >= 0.6, "chi ha letto la prova finale è abbastanza d'accordo con l'autore")
+    verifica(a["kappa"] >= 0.6, "le etichette della prova finale concordano abbastanza con l'autore")
     return (
         f"Le parole trovano {parole} tweet sul Covid su 100, un modello {modello}",
         "Molti parlano del Covid senza nominarlo: «state a casa», «quando finirà tutto questo». Ho aggiunto alle "
         "parole un modello che guarda il significato della frase. Ne trova molti di più, ma ogni tanto sbaglia: su "
         f"100 tweet che segnala, {precisione} sono giusti.</p><p>L'ho provato su {m['modello', 'f1']['n']} tweet "
-        "mai usati prima, con regole decise in anticipo. Li ha letti un'intelligenza artificiale, non una persona: "
-        f"sui tweet che avevo letto anch'io, tolti i dubbi, ha risposto come me {a['uguali']} volte su "
+        "mai usati prima, con regole decise in anticipo. Sono stati etichettati in automatico, non a mano: "
+        f"sui tweet che avevo letto anch'io, tolti i dubbi, le etichette coincidono con le mie {a['uguali']} volte su "
         f"{a['letti']}. Gli altri grafici usano ancora solo le parole.",
     )
 
 
 def modelli(d):
     """Le due conclusioni sui modelli automatici."""
-    claude, autore = ([x for x in d[k] if x["su"] == "tutti"] for k in ("emozioni", "riprova"))
-    verifica(not any(x["pubblicabile"] for x in claude + autore), "nessuna emozione è abbastanza affidabile")
+    automatiche, autore = ([x for x in d[k] if x["su"] == "tutti"] for k in ("emozioni", "riprova"))
+    verifica(not any(x["pubblicabile"] for x in automatiche + autore), "nessuna emozione è abbastanza affidabile")
     accordo = d["accordo_emozioni"][0]
-    verifica(accordo["uguali"] < accordo["letti"] / 2, "i due lettori concordano su meno di metà dei tweet")
+    verifica(accordo["uguali"] < accordo["letti"] / 2, "le due serie di etichette concordano su meno di metà dei tweet")
     emozioni = (
         "Rabbia, paura, gioia: il modello non è abbastanza affidabile",
         "Volevo mostrare come cambiavano le emozioni. Prima ho messo alla prova FEEL‑IT, un modello addestrato sui "
         "tweet italiani, e avevo deciso che sotto 0,60 non l'avrei usato. Nessuna emozione ci arriva, quindi quel "
-        f"grafico non c'è.</p><p>Anche tra chi legge c'è poco accordo: su {accordo['letti']} tweet, io e Claude (l'"
-        f"intelligenza artificiale che mi ha aiutato) abbiamo dato la stessa risposta solo in {accordo['uguali']}.",
+        f"grafico non c'è.</p><p>Anche le etichette di riferimento concordano poco: su {accordo['letti']} "
+        f"tweet, quelle automatiche e le mie coincidono solo in {accordo['uguali']}.",
     )
     b, n = (next(x for x in d["confronto"] if x["metodo"] == m) for m in ("bertopic", "nmf"))
     verifica(b["chiari"] > n["chiari"] and b["copertura_chiari"] > n["copertura_chiari"], "BERTopic è più leggibile")
@@ -299,7 +299,7 @@ def modelli(d):
         f"{n['chiari']}. Però i temi di BERTopic cambiano di più se si rifanno i calcoli (stabilità "
         f"{it(b['stabilita'], 2)} contro {it(n['stabilita'], 2)}), e il {pct(1 - b['copertura'], 0)} dei tweet resta "
         "senza tema. Un tema chiaro di BERTopic ha meno di 100 tweet, quindi non è elencato. Quali temi sono chiari "
-        "l'ha deciso Claude."
+        "è stato deciso in automatico."
     )
     return emozioni, metodi
 

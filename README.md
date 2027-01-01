@@ -10,9 +10,9 @@ At the start of the lockdown, 9.1% of written tweets and 30.3% of retweets menti
 
 Some moments left a mark you can see minute by minute. Every day at 6 pm, when the daily figures came out, tweets about deaths and recoveries more than doubled within half an hour. It happened on all 14 days I could check.
 
-A keyword filter misses tweets that never name Covid, so I trained a small classifier to look for them. On 400 tweets it had never seen, keywords alone found 49% of the Covid tweets; keywords plus the model found 73%, with 89% of the flagged tweets correct. Those 400 tweets were labelled by an AI, not by a person.
+A keyword filter misses tweets that never name Covid, so I trained a small classifier to look for them. On 400 tweets it had never seen, keywords alone found 49% of the Covid tweets; keywords plus the model found 73%, with 89% of the flagged tweets correct. Those 400 tweets were labelled automatically, not by hand.
 
-I also tested whether an off-the-shelf emotion model could track the mood of the lockdown. It could not. It stayed below the reliability threshold I had set in advance, and the two readers used as a reference (an AI and me) agreed on only 39 tweets out of 100. So I report the failure instead of a chart.
+I also tested whether an off-the-shelf emotion model could track the mood of the lockdown. It could not. It stayed below the reliability threshold I had set in advance, and the two sets of labels used as a reference (an automatic one and my own) agreed on only 39 tweets out of 100. So I report the failure instead of a chart.
 
 *The repository contains only aggregated results. The tweets themselves are not included, because they belong to the people who wrote them.*
 
@@ -61,24 +61,24 @@ Ho costruito una rete per ciascuno dei sette giorni completi, sempre con lo stes
 
 ## Quanti tweet sfuggono al filtro?
 
-Il filtro cerca parole come «coronavirus» o «quarantena», quindi non vede chi parla di Covid senza nominarlo. Per misurare l'errore, 300 tweet scritti sono stati letti uno per uno da Claude, un'intelligenza artificiale, senza sapere che cosa aveva deciso il filtro.
+Il filtro cerca parole come «coronavirus» o «quarantena», quindi non vede chi parla di Covid senza nominarlo. Per misurare l'errore, 300 tweet scritti sono stati etichettati uno per uno in automatico, senza usare le decisioni del filtro.
 
 | Tweet scritti sul Covid | 10-11 marzo | 2-3 aprile |
 |---|---|---|
 | Trovati dal filtro | 9,3% | 5,3% |
-| Stimati con la rilettura | **23%** | **10%** |
+| Stimati con le etichette | **23%** | **10%** |
 | Intervallo al 95% | 19%-29% | 8%-14% |
 
-Secondo questa lettura, tutti i 70 tweet trovati dal filtro parlavano davvero di Covid, ma il filtro vede solo circa la metà dei tweet sul Covid. **Il calo è confermato**, anche contando come «sul Covid» tutti i casi dubbi. Le percentuali di questo progetto vanno quindi lette come un minimo.
+Secondo queste etichette, tutti i 70 tweet trovati dal filtro parlavano davvero di Covid, ma il filtro vede solo circa la metà dei tweet sul Covid. **Il calo è confermato**, anche contando come «sul Covid» tutti i casi dubbi. Le percentuali di questo progetto vanno quindi lette come un minimo.
 
-**Il mio ricontrollo.** Ho riletto 50 di quei tweet senza vedere le risposte di Claude. Una regola fissata prima diceva di tenere la stima solo con un accordo (kappa di Cohen) di almeno 0,60 sui tweet senza dubbi.
+**Il mio ricontrollo.** Ho letto 50 di quei tweet senza vedere le etichette automatiche. Una regola fissata prima diceva di tenere la stima solo con un accordo (kappa di Cohen) di almeno 0,60 sui tweet senza dubbi.
 
 | Confronto | Giudizi uguali | Kappa | Intervallo al 95% |
 |---|---|---|---|
 | Senza i casi dubbi | 36 su 41 | **0,75** | 0,51-0,95 |
 | Con tutte e tre le risposte | 37 su 50 | 0,55 | 0,34-0,74 |
 
-L'accordo è buono sui casi chiari e più debole sui dubbi, e con 50 tweet resta incerto. Usando i miei giudizi al posto di quelli di Claude, il calo va dal 23% al 12% e resta confermato. Se però tutti i dubbi contano come «sul Covid», resta solo per poco: l'intervallo arriva quasi a zero.
+L'accordo è buono sui casi chiari e più debole sui dubbi, e con 50 tweet resta incerto. Usando i miei giudizi al posto di quelli automatici, il calo va dal 23% al 12% e resta confermato. Se però tutti i dubbi contano come «sul Covid», resta solo per poco: l'intervallo arriva quasi a zero.
 
 ## Un modello trova i tweet che il filtro perde?
 
@@ -93,34 +93,34 @@ Sì. Ho aggiunto al filtro un modello che guarda il significato della frase: i t
 
 Il vantaggio in F1 è di 0,14, con un intervallo al 95% tra 0,07 e 0,20. La regola era: il modello vince se tutto l'intervallo è sopra zero e se almeno 80 segnalati su 100 sono giusti. Contando come «sul Covid» anche i casi dubbi, il vantaggio resta: i tweet trovati passano dal 33% al 52%.
 
-- **Come è fatto.** [MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) trasforma ogni tweet in numeri che ne riassumono il significato, e una regressione logistica impara da 1.100 esempi letti da Claude. Sugli esempi ha superato un modello più semplice, che guarda solo gruppi di lettere (F1 0,77 contro 0,74). Solo il migliore è arrivato alla prova.
-- **Chi ha letto la prova.** Un secondo agente, cioè un'altra versione di Claude che non conosceva il filtro né le prime risposte. Non è una persona, quindi tra i suoi tweet ho nascosto i 50 che avevo già riletto io. Tolti i dubbi, i nostri giudizi coincidono in 36 su 42 (kappa 0,71, intervallo 0,47-0,90); con tutte e tre le risposte in 37 su 50 (kappa 0,55, intervallo 0,35-0,74).
+- **Come è fatto.** [MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) trasforma ogni tweet in numeri che ne riassumono il significato, e una regressione logistica impara da 1.100 esempi etichettati in automatico. Sugli esempi ha superato un modello più semplice, che guarda solo gruppi di lettere (F1 0,77 contro 0,74). Solo il migliore è arrivato alla prova.
+- **Come è stata etichettata la prova.** Con una seconda etichettatura automatica, che non conosceva il filtro né le prime risposte. Per controllarla, tra i suoi tweet ho nascosto i 50 che avevo già letto io. Tolti i dubbi, i nostri giudizi coincidono in 36 su 42 (kappa 0,71, intervallo 0,47-0,90); con tutte e tre le risposte in 37 su 50 (kappa 0,55, intervallo 0,35-0,74).
 - **Che cosa non cambia.** Gli altri numeri del progetto usano ancora solo il filtro. Il modello è provato sui tweet scritti, non sui retweet, e non giorno per giorno.
 
 ## Ci si può fidare dei modelli automatici?
 
 Due domande su tweet originali dei sette giorni completi: un modello riesce a riconoscere le emozioni? E per trovare gli argomenti serve davvero il metodo più recente?
 
-### Le emozioni: chi legge non è d'accordo, e il modello non basta
+### Le emozioni: le etichette non concordano, e il modello non basta
 
-![Affidabilità di FEEL-IT per ogni emozione, secondo due lettori](docs/immagini/emozioni.png)
+![Affidabilità di FEEL-IT per ogni emozione, con due serie di etichette](docs/immagini/emozioni.png)
 
-[FEEL-IT](https://github.com/MilaNLProc/feel-it) è un modello addestrato a riconoscere rabbia, paura, gioia e tristezza nei tweet italiani. L'ho confrontato con [ELIta](https://github.com/elianadipalma/ELIta), un semplice dizionario di parole ed emoji. Per avere un metro, Claude ha letto 800 tweet uno per uno, prima di far girare i modelli. Poi io ne ho riletti 100 senza vedere le sue risposte.
+[FEEL-IT](https://github.com/MilaNLProc/feel-it) è un modello addestrato a riconoscere rabbia, paura, gioia e tristezza nei tweet italiani. L'ho confrontato con [ELIta](https://github.com/elianadipalma/ELIta), un semplice dizionario di parole ed emoji. Per avere un metro, 800 tweet sono stati etichettati uno per uno in automatico, prima di far girare i modelli. Poi io ne ho letti 100 senza vedere quelle etichette.
 
-**I due lettori concordano poco.** I giudizi coincidono in 39 casi su 100 (kappa 0,21, intervallo al 95% tra 0,12 e 0,30). Io vedo un'emozione in 78 tweet, Claude in 27. Avevo deciso prima che sotto un kappa di 0,60 i numeri sulle emozioni sarebbero stati presentati come incerti: è il caso di questa tabella.
+**Le due serie di etichette concordano poco.** I giudizi coincidono in 39 casi su 100 (kappa 0,21, intervallo al 95% tra 0,12 e 0,30). Io vedo un'emozione in 78 tweet, l'etichettatura automatica in 27. Avevo deciso prima che sotto un kappa di 0,60 i numeri sulle emozioni sarebbero stati presentati come incerti: è il caso di questa tabella.
 
-| F1 (1 è perfetto) | Chi ha letto | Rabbia | Paura | Gioia | Tristezza |
+| F1 (1 è perfetto) | Etichette | Rabbia | Paura | Gioia | Tristezza |
 |---|---|---|---|---|---|
-| FEEL-IT | Claude (800) | 0,41 | 0,07 | 0,41 | 0,15 |
-| FEEL-IT | Io (100) | 0,36 | 0,12 | 0,53 | 0,11 |
-| FEEL-IT che può astenersi | Claude (800) | 0,48 | 0,00 | 0,45 | 0,12 |
-| FEEL-IT che può astenersi | Io (100) | 0,36 | 0,00 | 0,42 | 0,09 |
-| Dizionario ELIta | Claude (800) | 0,07 | 0,04 | 0,36 | 0,03 |
-| Dizionario ELIta | Io (100) | 0,00 | 0,00 | 0,49 | 0,00 |
+| FEEL-IT | Automatiche (800) | 0,41 | 0,07 | 0,41 | 0,15 |
+| FEEL-IT | Mie (100) | 0,36 | 0,12 | 0,53 | 0,11 |
+| FEEL-IT che può astenersi | Automatiche (800) | 0,48 | 0,00 | 0,45 | 0,12 |
+| FEEL-IT che può astenersi | Mie (100) | 0,36 | 0,00 | 0,42 | 0,09 |
+| Dizionario ELIta | Automatiche (800) | 0,07 | 0,04 | 0,36 | 0,03 |
+| Dizionario ELIta | Mie (100) | 0,00 | 0,00 | 0,49 | 0,00 |
 
-- **La conclusione che regge con entrambi:** nessuna emozione arriva a un F1 di 0,60, il minimo deciso prima per pubblicarne l'andamento nel tempo. Quindi qui non c'è un grafico delle emozioni durante il lockdown. Per la gioia, con le mie letture, il risultato è meno netto: 0,53, con un intervallo che arriva a 0,66.
-- **Una conclusione che non regge.** Sui soli tweet con un'emozione, FEEL-IT sembrava riconoscere bene rabbia e gioia: 0,84 per entrambe con le letture di Claude. Con le mie scende a 0,42 e 0,62.
-- **Un limite del modello.** FEEL-IT assegna sempre un'emozione, anche ai 581 tweet su 800 che per Claude non ne esprimono una chiara (100% di falsi allarmi). Lasciandolo astenere quando è poco sicuro si scende al 46%; con il dizionario si arriva al 52%.
+- **La conclusione che regge con entrambe:** nessuna emozione arriva a un F1 di 0,60, il minimo deciso prima per pubblicarne l'andamento nel tempo. Quindi qui non c'è un grafico delle emozioni durante il lockdown. Per la gioia, con le mie letture, il risultato è meno netto: 0,53, con un intervallo che arriva a 0,66.
+- **Una conclusione che non regge.** Sui soli tweet con un'emozione, FEEL-IT sembrava riconoscere bene rabbia e gioia: 0,84 per entrambe con le etichette automatiche. Con le mie scende a 0,42 e 0,62.
+- **Un limite del modello.** FEEL-IT assegna sempre un'emozione, anche ai 581 tweet su 800 che per l'etichettatura automatica non ne esprimono una chiara (100% di falsi allarmi). Lasciandolo astenere quando è poco sicuro si scende al 46%; con il dizionario si arriva al 52%.
 
 ### I temi: più leggibili o più stabili
 
@@ -128,7 +128,7 @@ Due domande su tweet originali dei sette giorni completi: un modello riesce a ri
 
 | Misura | BERTopic | NMF |
 |---|---|---|
-| Temi chiari a chi li legge | **13 su 20** | 8 su 20 |
+| Temi giudicati chiari | **13 su 20** | 8 su 20 |
 | Tweet in un tema chiaro | **39%** | 32% |
 | Tweet che ricevono un tema qualsiasi | 54% | **98%** |
 | Stabilità: temi uguali rifacendo i calcoli (da 0 a 1) | 0,40 | **0,63** |
@@ -137,7 +137,7 @@ Due domande su tweet originali dei sette giorni completi: un modello riesce a ri
 
 **La complessità in più serve, ma solo per leggere.** BERTopic trova temi riconoscibili che a NMF sfuggono, come cucina, scuola e religione. NMF assegna quasi tutti i tweet, ma il 35% finisce in un unico tema generico («giorni, persone, gente»). BERTopic è adatto a esplorare. Per misurare un andamento nel tempo nessuno dei due è abbastanza stabile: per questo i temi seguiti giorno per giorno sono quelli definiti [a mano](config/famiglie.csv).
 
-**Come sono stati giudicati.** La stabilità confronta cinque prove, ciascuna su un 80% diverso dei tweet. La coerenza è misurata su altri 35.000 tweet. Quali temi sono chiari l'ha deciso Claude, su una lista mescolata senza il nome del metodo. BERTopic è stato usato quasi con le impostazioni di base: regolandolo meglio potrebbe andare meglio.
+**Come sono stati giudicati.** La stabilità confronta cinque prove, ciascuna su un 80% diverso dei tweet. La coerenza è misurata su altri 35.000 tweet. Quali temi sono chiari è stato deciso in automatico, su una lista mescolata senza il nome del metodo. BERTopic è stato usato quasi con le impostazioni di base: regolandolo meglio potrebbe andare meglio.
 
 ## Scelte sui dati
 
@@ -273,14 +273,14 @@ I giorni sono alla loro distanza reale, perché quelli completi sono solo sette.
 
 ## Limiti
 
-- Il filtro vede solo chi nomina il Covid, cioè circa la metà dei tweet che ne parlano. La stima viene da 300 tweet letti da un'intelligenza artificiale che conosceva già i risultati del progetto: ne ho ricontrollati io 50, e i retweet non sono stati verificati.
-- Anche la prova del classificatore è stata letta da un'intelligenza artificiale. L'unico controllo umano sono i 50 tweet riletti da me, e tra i tweet senza parole sospette quelli sul Covid sono pochi (14 su 250).
+- Il filtro vede solo chi nomina il Covid, cioè circa la metà dei tweet che ne parlano. La stima viene da 300 tweet etichettati in automatico, non alla cieca rispetto ai risultati del progetto: ne ho ricontrollati io 50, e i retweet non sono stati verificati.
+- Anche la prova del classificatore è stata etichettata in automatico. L'unico controllo a mano sono i 50 tweet letti da me, e tra i tweet senza parole sospette quelli sul Covid sono pochi (14 su 250).
 - Manca un vero «prima»: di dicembre 2019 ci sono solo circa 10 ore, quasi tutte notturne. Si vede come la conversazione è cambiata *durante* il lockdown, non *a causa* del lockdown.
 - Non esistono giorni senza bollettino con cui confrontare l'effetto delle 18.
 - Il 28 marzo è un sabato, gli altri giorni completi sono feriali.
 - Chi twitta non rappresenta tutta la popolazione, e pochi account molto attivi possono pesare parecchio.
 - Un retweet non è un'approvazione, e un gruppo nella rete non è per forza una comunità reale. I gruppi dipendono anche dall'algoritmo di Leiden: ripetendolo si ottengono divisioni simili, non identiche.
-- Gli 800 tweet delle emozioni sono stati letti da un'intelligenza artificiale. Io ne ho riletti 100 e spesso ho dato un giudizio diverso, quindi quei numeri sono incerti. Paura (13 tweet) e tristezza (25) sono rare, quindi i loro valori sono molto incerti.
+- Gli 800 tweet delle emozioni sono stati etichettati in automatico. Io ne ho letti 100 e spesso ho dato un giudizio diverso, quindi quei numeri sono incerti. Paura (13 tweet) e tristezza (25) sono rare, quindi i loro valori sono molto incerti.
 - La lingua è riconosciuta da Twitter, che a volte sbaglia: tra le parole di aprile ce ne sono alcune straniere.
 
 ## Licenza

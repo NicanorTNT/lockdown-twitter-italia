@@ -112,7 +112,7 @@ def test_la_pagina_del_ricontrollo_non_rivela_le_prime_risposte(con, tmp_path):
     pagina = v.ricontrolla(file, tmp_path).read_text("utf-8")
     tweet = json.loads(re.search(r"^const T=(.*);$", pagina, re.M)[1])
     assert len(tweet) == 50 and all(len(t) == 2 for t in tweet)
-    assert "__" not in pagina and "ricontrollo.csv" in pagina and "Claude" not in pagina
+    assert "__" not in pagina and "ricontrollo.csv" in pagina and "automatic" not in pagina
 
 
 def test_kappa():

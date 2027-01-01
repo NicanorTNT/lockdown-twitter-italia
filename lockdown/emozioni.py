@@ -5,9 +5,9 @@
     python -m lockdown.emozioni accordo altre.csv     misura l'accordo tra i due lettori e riprova i metodi
     python -m lockdown.emozioni valuta                misura i metodi (serve requirements-modelli.txt)
 
-I criteri qui sotto sono stati scritti prima di leggere i tweet, e tutti i tweet sono stati letti prima di far girare i
-metodi. Le etichette pubblicate sono di Claude (Anthropic), non di una persona. Chi legge non sa che cosa hanno
-risposto i metodi, né di che giorno è il tweet.
+I criteri qui sotto sono stati scritti prima di leggere i tweet, e tutti i tweet sono stati etichettati prima di far
+girare i metodi. Le etichette pubblicate sono automatiche, non date a mano, e non tengono conto di che cosa hanno
+risposto i metodi, né del giorno del tweet.
 
 FEEL-IT conosce solo quattro emozioni e ne assegna sempre una, anche a un tweet che non ne ha. Per questo si prova
 anche una versione che può astenersi quando il modello è poco sicuro. L'andamento nel tempo si pubblica solo per le

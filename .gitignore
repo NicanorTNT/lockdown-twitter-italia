@@ -17,6 +17,3 @@ venv*/
 # Power BI: copia locale dei dati e impostazioni personali
 .pbi/
 *.pbix
-
-# Strumenti usati per lavorare al progetto
-.claude/

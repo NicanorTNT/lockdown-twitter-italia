@@ -5,8 +5,8 @@
     python -m lockdown.validazione ricontrolla risposte.csv         crea dati/verifica/ricontrollo.html con 50 tweet
     python -m lockdown.validazione accordo risposte.csv altre.csv   misura quanto concordano due lettori
 
-I tweet si leggono uno per uno, senza sapere che cosa ha deciso il filtro. Le risposte pubblicate sono di Claude
-(Anthropic), non di una persona.
+I tweet si etichettano uno per uno, senza sapere che cosa ha deciso il filtro. Le risposte pubblicate sono automatiche,
+non date a mano.
 
 Si confrontano l'inizio (10-11 marzo) e la fine (2-3 aprile), perché la conclusione da verificare è il calo tra i due.
 I tweet scritti sono divisi in quattro strati: trovati dall'elenco stretto, trovati solo dal largo, non trovati ma con

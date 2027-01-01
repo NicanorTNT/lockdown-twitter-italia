@@ -157,7 +157,7 @@ function griglia(el, dati, legami) {
   el.querySelectorAll("[data-t]").forEach(c => { c.onpointermove = e => mostra(e, c.dataset.t); c.onpointerleave = nascondi; });
 }
 
-/* Quanto è affidabile FEEL-IT: due punti per emozione, uno per lettore, con il margine d'errore e il minimo per pubblicare. */
+/* Quanto è affidabile FEEL-IT: due punti per emozione, uno per serie di etichette, con il margine d'errore e il minimo per pubblicare. */
 const METODI = {feel_it: "FEEL-IT", feel_it_soglia: "FEEL-IT che può astenersi", elita: "Dizionario ELIta"};
 function punteggi(id) {
   const el = $(id), W = Math.max(280, el.clientWidth), S = 84, R = 14, X = v => S + v * (W - S - R), riga = 56, su = dati => dati.filter(r => r.su === "tutti" && r.metodo === "feel_it");
@@ -172,9 +172,9 @@ function punteggi(id) {
       s += `<g data-r="${k}${r.emozione}"><rect x="${S}" y="${yy - 9}" width="${W - S - R}" height="18" fill="transparent"/><line x1="${X(q.basso)}" x2="${X(q.alto)}" y1="${yy}" y2="${yy}" stroke="${bordo}" stroke-width="2"/><circle cx="${X(q.f1)}" cy="${yy}" r="5.5" fill="${dentro}" stroke="${bordo}" stroke-width="2.5"/></g>`;
     });
   });
-  el.innerHTML = '<div class="lg"><span style="--k:var(--blu)">Secondo Claude (800 tweet)</span><span style="--k:var(--page);--b:var(--prima)">Secondo me (100 tweet)</span></div>' +
+  el.innerHTML = '<div class="lg"><span style="--k:var(--blu)">Etichette automatiche (800 tweet)</span><span style="--k:var(--page);--b:var(--prima)">Le mie (100 tweet)</span></div>' +
     `<svg viewBox="0 0 ${W} ${altezza}" height="${altezza}" role="img" aria-label="Affidabilità di FEEL-IT per ogni emozione">${s}</svg>` +
-    dettagli(["Metodo", "Chi ha letto", "Provato su", "Emozione", "Tweet con l'emozione", "Assegnati", "Precisione", "Richiamo", "F1", "Intervallo al 95%"], [["Claude", D.emozioni], ["io", D.riprova]].flatMap(([chi, dati]) => dati.map(r => [METODI[r.metodo], chi, r.su === "tutti" ? "tutti i tweet" : "solo con emozione", r.emozione, num(r.letti), num(r.assegnati), pct(r.precisione, 0), pct(r.richiamo, 0), num(r.f1, 2), `${num(r.basso, 2)}-${num(r.alto, 2)}`])));
+    dettagli(["Metodo", "Etichette", "Provato su", "Emozione", "Tweet con l'emozione", "Assegnati", "Precisione", "Richiamo", "F1", "Intervallo al 95%"], [["automatiche", D.emozioni], ["mie", D.riprova]].flatMap(([chi, dati]) => dati.map(r => [METODI[r.metodo], chi, r.su === "tutti" ? "tutti i tweet" : "solo con emozione", r.emozione, num(r.letti), num(r.assegnati), pct(r.precisione, 0), pct(r.richiamo, 0), num(r.f1, 2), `${num(r.basso, 2)}-${num(r.alto, 2)}`])));
   el.querySelectorAll("[data-r]").forEach(g => {
     const r = letture[+g.dataset.r[0]][0].find(x => x.emozione === g.dataset.r.slice(1));
     g.onpointermove = e => mostra(e, `${r.emozione}: ${num(r.f1, 2)} (${num(r.basso, 2)}-${num(r.alto, 2)})\nQuando la segnala ha ragione: ${pct(r.precisione, 0)}\nNe trova: ${pct(r.richiamo, 0)}`);
