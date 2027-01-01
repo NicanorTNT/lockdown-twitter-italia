@@ -1,0 +1,3 @@
+metodo,n,temi,coerenza,stabilita,stabilita_min,stabilita_max,copertura,varieta,secondi,chiari,copertura_chiari,generico
+nmf,35000,20,0.0313738,0.633059,0.584377,0.688428,0.976571,0.68,3.49,8,0.320771,0.3452
+bertopic,35000,20,-0.105626,0.40277,0.329428,0.490652,0.536571,0.78,40.0007,13,0.392971,0.0551714

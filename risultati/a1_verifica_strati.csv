@@ -1,0 +1,9 @@
+blocco,strato,peso,letti,sul_covid
+inizio,stretto,0.0926115,25,25
+inizio,solo_largo,0.0143095,10,10
+inizio,sospetti,0.0786881,35,23
+inizio,altri,0.814391,80,7
+fine,stretto,0.0531976,25,25
+fine,solo_largo,0.00753463,10,10
+fine,sospetti,0.0529754,35,10
+fine,altri,0.886292,80,2

@@ -1,0 +1,29 @@
+/// I 14 giorni osservati. Collega tra loro le altre tabelle
+table Giorni
+	lineageTag: f49512b8-a063-40fa-9360-d2448b653dfe
+
+	column giorno
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 538b0463-9c4a-4289-94e4-5f3a834fe83a
+		summarizeBy: none
+		sourceColumn: giorno
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nome
+		dataType: string
+		lineageTag: 7874b5da-0d14-4635-8fcd-e909bc81f908
+		summarizeBy: none
+		sourceColumn: nome
+		sortByColumn: giorno
+
+	partition Giorni = m
+		mode: import
+		source =
+				let
+				    Giorni = Table.Distinct(Table.SelectColumns(Minuti, {"giorno"})),
+				    Nome = Table.AddColumn(Giorni, "nome", each Date.ToText([giorno], "ddd d MMMM", "it-IT"), type text)
+				in
+				    Nome
+

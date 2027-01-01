@@ -1,0 +1,12 @@
+# Solo per rifare temi, emozioni e classificatore (lockdown/temi.py, emozioni.py e classificatore.py): circa 2,2 GB.
+# Con una scheda video NVIDIA, prima di questo file:
+#   pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+-r requirements.txt
+bertopic==0.17.4
+hdbscan==0.8.44
+scikit-learn==1.9.1
+scipy==1.17.1
+sentence-transformers==6.3.0
+torch==2.14.1
+transformers==5.27.1
+umap-learn==0.6.1

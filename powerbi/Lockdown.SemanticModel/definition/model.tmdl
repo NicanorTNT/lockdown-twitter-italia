@@ -1,0 +1,20 @@
+model Model
+	culture: it-IT
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: it-IT
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Cartella","Quote","Minuti","Temi","Giorni","Tipo"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Quote
+ref table Minuti
+ref table Temi
+ref table Giorni
+ref table Tipo
+

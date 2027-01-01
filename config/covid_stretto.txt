@@ -1,0 +1,13 @@
+covid
+corona\s?virus
+pandemi
+epidemi
+contagi
+quarantena
+lockdown
+restoacasa
+restiamoacasa
+restateacasa
+mascherin
+terapi[ae] intensiv
+autocertificazion

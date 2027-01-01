@@ -1,0 +1,38 @@
+metodo,nome,chiaro,n,quota,coerenza,parole
+nmf,Emergenza Covid,True,1005,0.0287143,0.0686838,covid emergenza coronavirusitalia iorestoacasa contro virus pandemia restiamoacasa coranavirusitalia ospedale
+nmf,Amici (talent show),True,1216,0.0347429,0.302002,amici finale
+nmf,Casi e contagi,True,2947,0.0842,0.0285038,coronavirus emergenza casi contro morti positivo tempi mascherine positivi governo
+nmf,Restare a casa,True,1569,0.0448286,0.0608982,casa carta uscire iorestoacasa restare lavoro chiusi dovete andare dobbiamo
+nmf,Grande Fratello Vip,True,952,0.0272,0.414631,gfvip finale
+nmf,,False,587,0.0167714,-0.0376259,vita amore merda vivere storia vorrei propria grande uomo senso
+nmf,Quarantena,True,930,0.0265714,0.060287,quarantena fine durante settimana periodo iorestoacasa facendo almeno finita bella
+nmf,Italia e altri Paesi,True,1140,0.0325714,0.077212,italia morti italiani cina germania europa paese coronavirusitalia cura paesi
+nmf,,False,773,0.0220857,-0.0567178,video lezione youtube guarda instagram messaggio online vedo prof guardo
+nmf,,False,989,0.0282571,-0.13393,anni harrypotter ultimi auguri morto film ricordo grande uomo età
+nmf,,False,12082,0.3452,-0.00248984,giorni persone gente male faccio virus lavoro detto voglia bisogno
+nmf,,False,847,0.0242,-0.0367749,giorno compleanno primo secondo domani libro buon papà coronavirusitalia notte
+nmf,,False,710,0.0202857,0.121111,foto instagram telegram gruppo ieri storia twitter profilo ragazze messo
+nmf,,False,1002,0.0286286,-0.0650711,mondo papà migliore bello intero virus fine paese italiani dio
+nmf,,False,662,0.0189143,-0.200666,tempo passare stesso iorestoacasa ciaodarwin modo macchina perdere libri periodo
+nmf,,False,1605,0.0458571,-0.0246335,marzo aprile ore iorestoacasa papà mese domani anno presidente sera
+nmf,Conte e il governo,True,1468,0.0419429,0.23148,conte governo presidente conferenza giuseppe italiani consiglio stampa premier misure
+nmf,,False,721,0.0206,-0.210709,nuovo singolo album the autocertificazione decreto aprile uscito domani modulo
+nmf,,False,1909,0.0545429,0.0191261,voglio vedere harrypotter film finito harry andare bello stasera piangere
+nmf,,False,1066,0.0304571,0.0121582,momento difficile iorestoacasa arrivato emergenza giusto vorrei paese insieme storia
+bertopic,Virus e ospedali,True,3614,0.103257,0.148771,coronavirus virus covid mascherine medici emergenza casi italia morti ospedale
+bertopic,Programmi TV e musica,True,3581,0.102314,-0.346812,pechinoexpress gfvip amici canzone amore finale musica calcio canzoni
+bertopic,,False,1931,0.0551714,-0.0547703,quarantena casa ciao dormire piangere sonno giorno bella madre mamma
+bertopic,Italia ed Europa,True,1733,0.0495143,0.132886,italia italiani europa italiano covid germania governo italiazonarossa italiana conte
+bertopic,,False,1583,0.0452286,-0.146172,telegram governo presidente conte sindaco persone gente giornalisti tempo politica
+bertopic,Harry Potter,True,1157,0.0330571,-0.118522,harrypotter harry film video potter libro libri harrypottereilprigionierodiazkaban netflix youtube
+bertopic,,False,985,0.0281429,-0.381811,smart supermercati spesa lavoro working fondi smartworking inps raccolta euro
+bertopic,Social network,True,791,0.0226,0.0378083,twitter instagram foto tweet account facebook profilo telegram storie ragazze
+bertopic,Scuola e lezioni,True,689,0.0196857,-0.0105646,lezione prof lezioni scuola online scuole studiare inglese università professore
+bertopic,Cucina,True,648,0.0185143,-0.218433,pizza torta ricetta vino cucina pane mangiare fame pranzo casa
+bertopic,Religione,True,480,0.0137143,0.110163,papa dio preghiera chiesa francesco santo cristo santa san signore
+bertopic,Animali e casa,True,302,0.00862857,-0.0758673,cane cani gatto animali casa uscire video portare cibo mangiare
+bertopic,Festa del papà,True,257,0.00734286,0.124976,papà compleanno auguri festa festadelpapà padre giorno buon regalo figli
+bertopic,Cielo e primavera,True,246,0.00702857,0.002518,sole primavera mare vento luce cielo stelle notte ore marzo
+bertopic,,False,228,0.00651429,-0.0227094,uomini donne amici donna uomo schifo genere fan
+bertopic,Telefoni e internet,True,185,0.00528571,-0.242848,telefono app internet nuovo funziona prezzo ore modello rete smart
+bertopic,,False,158,0.00451429,-0.271317,lavori causa strade marzo metro roma napoli aprile milano spazio

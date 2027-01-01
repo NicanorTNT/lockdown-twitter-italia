@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Lockdown"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bea5e7f4-3242-41fc-8728-1d34db595219"
+  }
+}

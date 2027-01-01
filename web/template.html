@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L'Italia in lockdown, un tweet alla volta</title>
+<style>
+__CSS__
+</style></head><body>
+<main>
+__AVVISO__
+<header>
+<div><h1>__TCOVID__</h1>
+<p class="intro">Ho analizzato __TOTALE__ tweet in italiano, su qualsiasi argomento, dal 9 marzo all'8 aprile 2020. Questo è quello che è cambiato mentre eravamo chiusi in casa.</p></div>
+<figure><div id="g-cento"></div><figcaption>Ogni quadratino è un tweet su 100. In blu quelli che nominano il Covid. I retweet sono contati a parte.</figcaption></figure>
+</header>
+
+<section>
+<div class="testo"><h2>__TGIORNI__</h2><p>__PGIORNI__</p></div>
+<figure><h3>Quanti nominano il Covid, su 100</h3><div id="g-giorni"></div><figcaption>Sono i sette giorni di cui ho tutti i tweet, alla loro distanza reale.</figcaption></figure>
+</section>
+
+<section>
+<div class="testo"><h2>__TSERA__</h2><p>__PSERA__</p></div>
+<figure><h3>Tweet scritti ogni 5 minuti, 9 marzo</h3><div id="g-annuncio"></div></figure>
+</section>
+
+<section class="largo">
+<div class="testo"><h2>__TBOLLETTINO__</h2><p>__PBOLLETTINO__</p></div>
+<figure><h3>Quanti tweet scritti citano morti, guariti o contagi, su 100</h3><div id="g-minuti"></div><figcaption>Media di __BOLL__ giorni, minuto per minuto.</figcaption></figure>
+</section>
+
+<section>
+<div class="testo"><h2>__TPAROLE__</h2><p>__PPAROLE__</p></div>
+<figure class="due"><div><h3>Più usate il 10-11 marzo</h3><div id="g-calo"></div></div><div><h3>Più usate il 2-3 aprile</h3><div id="g-crescita"></div></div>
+<figcaption>«7×» significa sette volte più usata che nell'altro periodo. Le parole straniere, finite nei dati per errore di Twitter, sono solo nelle tabelle.</figcaption></figure>
+</section>
+
+<section>
+<div class="testo"><h2>__TTEMI__</h2><p>__PTEMI__</p></div>
+<figure><h3>Quanti tweet scritti citano il tema, su 100</h3><div id="g-temi"></div></figure>
+</section>
+
+<section>
+<div class="testo"><h2>__TRETE__</h2><p>__PRETE__</p></div>
+<figure><h3>Quanti retweet vanno a un altro gruppo, su 100</h3><div id="g-rete"></div><figcaption>Un gruppo è un insieme di account che si ritwittano soprattutto tra loro. Lo trova un algoritmo, contando solo chi ha ritwittato almeno tre autori in un giorno.</figcaption></figure>
+</section>
+
+<section id="classificatore">
+<div class="testo"><h2>__TCLASSIFICATORE__</h2><p>__PCLASSIFICATORE__</p></div>
+<figure><h3>Quanti ne trova ogni metodo, su 100 tweet scritti sul Covid</h3><div id="g-classificatore"></div></figure>
+</section>
+
+<section id="emozioni">
+<div class="testo"><h2>__TEMOZIONI__</h2><p>__PEMOZIONI__</p></div>
+<figure><h3>Voto del modello per ogni emozione, da 0 a 1</h3><div id="g-emozioni"></div><figcaption>Il voto è l'F1: unisce quante volte il modello ha ragione e quante emozioni trova. La riga mostra il margine d'errore (95%).</figcaption></figure>
+</section>
+
+<section class="fondo">
+<h2>Che cosa questi dati non dicono</h2>
+<ul>__LIM__</ul>
+</section>
+
+<section class="fondo">
+<h2>Per chi vuole controllare</h2>
+<p>Verifiche e analisi più tecniche. Si aprono con un clic.</p>
+<details data-disegna="tipi"><summary>Si rilancia o si discute?</summary><p>__PTIPI__</p><figure><h3>Quanti nominano il Covid, su 100</h3><div id="g-tipi"></div></figure></details>
+<details data-disegna="ore"><summary>Il Covid ora per ora</summary><p>Tweet scritti, ora italiana. Dove la linea si interrompe mancano i dati.</p><figure><h3>Quanti nominano il Covid, su 100</h3><div id="g-ore"></div></figure></details>
+<details data-disegna="controllo"><summary>L'aumento delle 18 dipende dal bollettino?</summary><p>Ho confrontato la mezz'ora dopo e la mezz'ora prima delle 18, e ho rifatto lo stesso calcolo alle 17:30 e alle 18:30. Lì la differenza è molto più piccola, o va nel senso opposto. Nel secondo grafico ogni linea grigia è un giorno: il 9 marzo l'aumento arriva soprattutto dopo le 18:30.</p><figure><h3>Differenza tra dopo e prima, in punti percentuali</h3><div id="g-effetto"></div></figure><figure><h3>Tweet sul bollettino giorno per giorno, su 100</h3><div id="g-singoli"></div></figure></details>
+<details data-disegna="giornata"><summary>Si faceva più tardi la sera?</summary><p>__PNOTTE__</p><figure><h3>Come si distribuiscono 100 tweet scritti nelle 24 ore</h3><div id="g-giornata"></div></figure></details>
+<details data-disegna="gruppi"><summary>Chi rilancia chi, gruppo per gruppo</summary><p>__PATTENZIONE__ Nelle tabelle ogni riga è un gruppo di almeno 1.000 account e mostra a chi vanno i suoi retweet, su 100. I gruppi dei due giorni sono calcolati a parte: M1 e A1 non sono lo stesso gruppo. Un puntino significa meno di 100 retweet: il valore non si pubblica. Sono esclusi i gruppi in cui oltre metà dei retweet va a una sola persona.</p><figure><div id="g-gruppi"></div></figure><figure><h3>I gruppi non sono dovuti al caso</h3><div class="tw" id="t-rete"></div><figcaption>Separazione (modularità): 0 significa nessun gruppo, 1 gruppi del tutto separati. La rete casuale ha gli stessi account e lo stesso numero di retweet, distribuiti a caso.</figcaption></figure></details>
+<details data-disegna="modelli" id="d-modelli"><summary>Due metodi per trovare gli argomenti da soli</summary><p>__PMODELLI__</p><figure><h3>Gli stessi 35.000 tweet divisi in 20 temi</h3><div class="tw" id="t-metodi"></div><figcaption>In grassetto il valore migliore.</figcaption></figure><figure class="due" id="g-automatici"></figure></details>
+</section>
+</main>
+<div id="tip" role="status" hidden></div>
+<script>
+const D=__DATA__;
+__JS__
+</script></body></html>

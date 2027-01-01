@@ -1,0 +1,66 @@
+/// Quota di tweet scritti per tema nei sette giorni completi. Viene da risultati/a2_famiglie.csv
+table Temi
+	lineageTag: aeadd9af-687f-419d-afac-683af463ed23
+
+	/// Quota di tweet scritti che parlano del tema scelto
+	measure 'Quota tema' = IF ( HASONEVALUE ( Temi[famiglia] ), DIVIDE ( SUMX ( Temi, Temi[quota] * Temi[n] ), SUM ( Temi[n] ) ) )
+		formatString: 0.00%
+		lineageTag: 90cb5e18-abe3-4bb7-9d04-9eeae2ee1647
+
+	/// Il titolo cambia insieme al filtro
+	measure 'Titolo temi' =
+			VAR Primo = CALCULATE ( MIN ( Temi[giorno] ), ALL ( Giorni ) )
+			VAR Ultimo = CALCULATE ( MAX ( Temi[giorno] ), ALL ( Giorni ) )
+			VAR Inizio = CALCULATE ( [Quota tema], ALL ( Giorni ), Giorni[giorno] = Primo )
+			VAR Fine = CALCULATE ( [Quota tema], ALL ( Giorni ), Giorni[giorno] = Ultimo )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Temi[famiglia] ),
+			        SELECTEDVALUE ( Temi[famiglia] ) & ": " & FORMAT ( Inizio, "0.0%", "it-IT" ) & " dei tweet scritti il "
+			            & FORMAT ( Primo, "d mmmm", "it-IT" ) & ", " & FORMAT ( Fine, "0.0%", "it-IT" )
+			            & " il " & FORMAT ( Ultimo, "d mmmm", "it-IT" ),
+			        "Scegli un tema"
+			    )
+		lineageTag: b5ad99e6-a36e-481d-9360-a4c919103b3e
+
+	column giorno
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 1135fa16-4394-43a6-a57e-8aec7706fd6f
+		summarizeBy: none
+		sourceColumn: giorno
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column famiglia
+		dataType: string
+		lineageTag: ca73a289-75ad-4676-bec4-8e280d6b028b
+		summarizeBy: none
+		sourceColumn: famiglia
+
+	column n
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 5890a446-0a1f-4fca-9c92-edc5d5748053
+		summarizeBy: none
+		sourceColumn: n
+
+	column quota
+		dataType: double
+		isHidden
+		lineageTag: 122beb84-bf50-4dcf-a7b0-92b3c1997e64
+		summarizeBy: none
+		sourceColumn: quota
+
+	partition Temi = m
+		mode: import
+		source =
+				let
+				    Origine = Csv.Document(File.Contents(Cartella & "a2_famiglie.csv"), [Delimiter = ",", Encoding = 65001]),
+				    Intestazioni = Table.PromoteHeaders(Origine),
+				    Tipi = Table.TransformColumnTypes(Intestazioni, {{"giorno", type date}, {"famiglia", type text}, {"n", Int64.Type}, {"quota", type number}}, "en-US")
+				in
+				    Tipi
+

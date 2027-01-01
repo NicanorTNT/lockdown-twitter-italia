@@ -1,0 +1,22 @@
+# Tweet, codici degli utenti e chiave: non vanno MAI pubblicati
+dati/
+*.RData
+*.parquet
+*.duckdb
+*.db
+*.sqlite
+*.xlsx
+
+# Python
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv*/
+
+# Power BI: copia locale dei dati e impostazioni personali
+.pbi/
+*.pbix
+
+# Strumenti usati per lavorare al progetto
+.claude/

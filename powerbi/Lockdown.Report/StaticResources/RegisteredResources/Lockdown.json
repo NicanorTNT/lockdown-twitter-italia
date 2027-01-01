@@ -1,0 +1,24 @@
+{
+  "name": "Lockdown",
+  "dataColors": [
+    "#0F52BA",
+    "#8A95AA",
+    "#FFE27A",
+    "#14213D",
+    "#56617A",
+    "#B9C1CF"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#14213D",
+  "tableAccent": "#0F52BA",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#14213D"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#56617A"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+/// Percorso della cartella risultati/, con la barra finale. Va cambiato se il progetto sta altrove.
+expression Cartella = "E:\Git\Lockdown-Twitter_portfolio\risultati\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6f08c4ad-f84f-4169-b9c3-101ff1c312e2
+
+	annotation PBI_ResultType = Text
+

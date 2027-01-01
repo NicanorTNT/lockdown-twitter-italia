@@ -1,0 +1,32 @@
+emergenza
+ospedal
+\bmedic[io]\b
+infermier
+decret
+\bconte\b
+governo
+\bchius[oaie]\b
+chiuder
+chiusur
+riapr
+\buscire\b
+(a|in) casa\b
+supermercat
+\bmorti\b
+\bmalat[oi]
+malattia
+vaccin
+influenza
+\bsalute\b
+sanit
+positiv[oi]
+\binps\b
+600 euro
+\bcrisi\b
+borrelli
+regione
+lombardia
+bergamo
+polizia
+\bmulte?\b
+situazione

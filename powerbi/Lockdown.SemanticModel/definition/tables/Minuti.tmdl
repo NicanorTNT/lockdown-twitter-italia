@@ -1,0 +1,123 @@
+/// Tweet minuto per minuto tra le 17:00 e le 19:29, in 14 giorni. Viene da risultati/a3_minuti.csv
+table Minuti
+	lineageTag: 0fe0e3a9-5443-4b77-8bad-2b3e8760cf5e
+
+	/// Quota di tweet scritti con parole del bollettino. Ogni giorno pesa uguale
+	measure 'Quota bollettino' =
+			AVERAGEX (
+			    VALUES ( Giorni[giorno] ),
+			    CALCULATE (
+			        DIVIDE ( SUMX ( Minuti, Minuti[bollettino] * Minuti[n] ), SUM ( Minuti[n] ) ),
+			        KEEPFILTERS ( Tipo[gruppo] = "scritti" )
+			    )
+			)
+		formatString: 0.0%
+		lineageTag: 7851ef2a-f5c4-4deb-b488-14991261675d
+
+	/// La parte grigia della linea
+	measure 'Fino alle 18' = CALCULATE ( [Quota bollettino], KEEPFILTERS ( Minuti[minuti_dalle_18] < 0 ) )
+		formatString: 0.0%
+		lineageTag: 4845eaac-ee76-4697-a674-d4b4e5d31fb2
+
+	/// La parte blu della linea
+	measure 'Dalle 18 in poi' = CALCULATE ( [Quota bollettino], KEEPFILTERS ( Minuti[minuti_dalle_18] >= 0 ) )
+		formatString: 0.0%
+		lineageTag: e15766be-e4f8-417b-9124-2616361818d4
+
+	/// Dalle 17:30 alle 17:59
+	measure 'Mezz''ora prima' = CALCULATE ( [Quota bollettino], Minuti[minuti_dalle_18] >= -30, Minuti[minuti_dalle_18] < 0 )
+		formatString: 0.0%
+		lineageTag: f230d483-0009-4617-a778-197d8df5032a
+
+	/// Dalle 18:00 alle 18:29
+	measure 'Mezz''ora dopo' = CALCULATE ( [Quota bollettino], Minuti[minuti_dalle_18] >= 0, Minuti[minuti_dalle_18] < 30 )
+		formatString: 0.0%
+		lineageTag: b0a42800-de96-4e97-8532-ce6e3840eed3
+
+	/// Il titolo cambia insieme al filtro
+	measure 'Titolo bollettino' =
+			VAR Prima = [Mezz'ora prima]
+			VAR Dopo = [Mezz'ora dopo]
+			RETURN
+			    "Alle 18 i tweet sul bollettino " & IF ( Dopo > Prima, "aumentano", "non aumentano" ) & ": "
+			        & FORMAT ( Prima, "0.0%", "it-IT" ) & " nella mezz'ora prima, "
+			        & FORMAT ( Dopo, "0.0%", "it-IT" ) & " in quella dopo"
+		lineageTag: ab57825f-8d55-4a9f-9f65-c0076ac2c870
+
+	/// Dice quali giorni si stanno guardando
+	measure 'Sottotitolo bollettino' =
+			VAR Quanti = COUNTROWS ( VALUES ( Giorni[giorno] ) )
+			RETURN
+			    "Tweet scritti con parole come morti, guariti o contagi, minuto per minuto. "
+			        & IF ( Quanti = 1, "Giorno: " & SELECTEDVALUE ( Giorni[nome] ), "Media di " & Quanti & " giorni" )
+		lineageTag: d9062183-707c-4d89-93b9-db32a0134755
+
+	column giorno
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: be94d749-05ce-4c28-b0a5-4eb0a6475255
+		summarizeBy: none
+		sourceColumn: giorno
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column minuto
+		dataType: dateTime
+		formatString: HH:mm
+		lineageTag: 21a18dfd-8bfb-4de6-9935-16cabef1e4a6
+		summarizeBy: none
+		sourceColumn: minuto
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column gruppo
+		dataType: string
+		isHidden
+		lineageTag: 9490e237-82e4-474f-9b7c-00fcbc6f77a8
+		summarizeBy: none
+		sourceColumn: gruppo
+
+	column n
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 6a265109-2ca5-4663-b435-38ebf293454f
+		summarizeBy: none
+		sourceColumn: n
+
+	column covid
+		dataType: double
+		isHidden
+		lineageTag: 5fdc4124-a8f8-4bdb-b941-e61374bb46ea
+		summarizeBy: none
+		sourceColumn: covid
+
+	column bollettino
+		dataType: double
+		isHidden
+		lineageTag: 8f50fa8a-2b23-441f-9a1b-62629fad5354
+		summarizeBy: none
+		sourceColumn: bollettino
+
+	column minuti_dalle_18
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b18cd282-b1cb-452f-8aef-fdef6c33f44a
+		summarizeBy: none
+		sourceColumn: minuti_dalle_18
+
+	partition Minuti = m
+		mode: import
+		source =
+				let
+				    Origine = Csv.Document(File.Contents(Cartella & "a3_minuti.csv"), [Delimiter = ",", Encoding = 65001]),
+				    Intestazioni = Table.PromoteHeaders(Origine),
+				    Tipi = Table.TransformColumnTypes(Intestazioni, {{"giorno", type date}, {"minuto", type time}, {"gruppo", type text}, {"n", Int64.Type}, {"covid", type number}, {"bollettino", type number}}, "en-US"),
+				    Pronta = Table.AddColumn(Tipi, "minuti_dalle_18", each (Time.Hour([minuto]) - 18) * 60 + Time.Minute([minuto]), Int64.Type)
+				in
+				    Pronta
+
+	annotation PBI_ResultType = Table
+

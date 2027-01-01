@@ -1,0 +1,25 @@
+/// Tweet scritti (originali, risposte e citazioni) oppure retweet
+table Tipo
+	lineageTag: dc48e516-900d-49c8-9194-37980c6e9790
+
+	column gruppo
+		dataType: string
+		isHidden
+		lineageTag: ab39e04d-b979-4d69-9548-17488b4217e7
+		summarizeBy: none
+		sourceColumn: gruppo
+
+	column tipo
+		dataType: string
+		lineageTag: 8e715e5b-9eed-4911-89c1-7ecdb867107c
+		summarizeBy: none
+		sourceColumn: tipo
+
+	partition Tipo = m
+		mode: import
+		source =
+				#table(
+				    type table [gruppo = text, tipo = text],
+				    {{"scritti", "Tweet scritti"}, {"retweet", "Retweet"}}
+				)
+

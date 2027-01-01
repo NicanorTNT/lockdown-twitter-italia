@@ -1,0 +1,20 @@
+relationship Quote_Giorni
+	fromColumn: Quote.giorno
+	toColumn: Giorni.giorno
+
+relationship Minuti_Giorni
+	fromColumn: Minuti.giorno
+	toColumn: Giorni.giorno
+
+relationship Temi_Giorni
+	fromColumn: Temi.giorno
+	toColumn: Giorni.giorno
+
+relationship Quote_Tipo
+	fromColumn: Quote.gruppo
+	toColumn: Tipo.gruppo
+
+relationship Minuti_Tipo
+	fromColumn: Minuti.gruppo
+	toColumn: Tipo.gruppo
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Lockdown"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b5628ae6-b3d5-450c-81fb-11cc447798d8"
+  }
+}

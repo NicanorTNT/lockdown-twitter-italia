@@ -1,0 +1,9 @@
+famiglia;espressione
+Calcio;\b(calcio|serie a|campionato|juve|juventus|inter|milan|napoli calcio|champions|gol|stadio|partita)\b
+Scuola;\b(scuola|scuole|studenti|maturità|prof|didattica|lezioni|università|esame|esami)\b
+Politica;\b(conte|salvini|meloni|renzi|zingaretti|governo|opposizione|parlamento|ministro|decreto)\b
+Europa;\b(europa|ue|mes|eurobond|coronabond|coronabonds|bce|lagarde|merkel|germania|olanda)\b
+Mascherine;\b(mascherina|mascherine)\b
+Spesa;\b(supermercato|supermercati|spesa|scaffali|farina|lievito|carrello)\b
+Lavoro da casa;\b(smart ?working|telelavoro|lavoro da casa|lavorare da casa)\b
+Soldi e aiuti;\b(inps|bonus|600 euro|cassa integrazione|partite iva|partita iva|affitto|bollette)\b

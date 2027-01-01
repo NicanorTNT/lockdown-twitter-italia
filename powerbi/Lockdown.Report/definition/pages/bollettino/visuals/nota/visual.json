@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "nota",
+  "position": {
+    "x": 40,
+    "y": 650,
+    "z": 2000,
+    "height": 50,
+    "width": 1200,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Alle 18 la Protezione Civile comunicava i dati del giorno. Nella media ogni giorno pesa uguale. Un giorno solo è più irregolare: ci sono meno tweet per minuto.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#56617A"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
